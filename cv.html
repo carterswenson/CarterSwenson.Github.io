@@ -1,37 +1,237 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Curriculum vitae of Carter Swenson."><title>CV | Carter Swenson</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Curriculum Vitae of Carter Swenson.">
+<title>CV | Carter Swenson</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/plain-pages.css"></head><body>
-<header class="site-header"><div class="nav-wrap">
-<a class="brand" href="index.html">CARTER <span>SWENSON</span></a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-<nav class="nav-links" id="nav-links" aria-label="Main navigation">
-<a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="cv.html">CV</a><a href="conferences.html">Conferences</a><a href="blog.html">Blog</a>
-</nav></div></header>
-<main>
-<section class="page-heading"><div class="container"><div class="kicker">Curriculum vitae</div><h1>Experience &amp; <span>training.</span></h1><p class="intro">Education, research experience, publications, presentations, and professional activities.</p></div></section>
-<section class="section"><div class="container">
-<div class="panel"><h2>My CV</h2><p class="muted">Place your public CV PDF in the website's <code>files</code> folder.</p><a class="button" href="files/Carter_Swenson_CV.pdf" target="_blank" rel="noopener">View / download CV (PDF)</a>
-<div class="cv-drop" id="cv-drop"><h3>Drag and drop your CV here</h3><p class="muted">Or choose a PDF from your computer to preview it locally.</p><input id="cv-file" type="file" accept="application/pdf,.pdf"><div id="cv-status" class="cv-status">No file selected.</div></div>
-<div class="note"><strong>To publish an updated CV:</strong><br>Save it as <code>Carter_Swenson_CV.pdf</code> and place it in the <code>files</code> folder, replacing the old file. The drag-and-drop box previews a local file only; it does not upload to your web host.</div></div>
-<div class="grid"><div class="card"><h3>Education</h3><p>Add degrees, institutions, dates, and academic details.</p></div><div class="card"><h3>Research experience</h3><p>Add positions, projects, advisors, and responsibilities.</p></div><div class="card"><h3>Publications</h3><p>Add peer-reviewed papers and manuscripts.</p></div><div class="card"><h3>Honors &amp; awards</h3><p>Add fellowships, scholarships, and distinctions.</p></div></div>
-</div></section></main><footer>© <span id="year"></span> Carter Swenson · Atmospheric Science</footer>
-<script>
-const toggle=document.querySelector(".nav-toggle"),links=document.querySelector(".nav-links");
-if(toggle&&links)toggle.addEventListener("click",()=>{const open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
-const current=location.pathname.split("/").pop()||"index.html";
-document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current)a.setAttribute("aria-current","page");});
-document.getElementById("year").textContent=new Date().getFullYear();
-const drop=document.getElementById("cv-drop"),input=document.getElementById("cv-file"),status=document.getElementById("cv-status");
-if(drop&&input&&status){
- const show=file=>{if(!file)return;if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Please select a PDF file.";return;}
- const url=URL.createObjectURL(file);status.textContent="Selected: "+file.name+" (local preview only). ";
- const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Preview selected CV";a.className="button";status.append(a);};
- input.addEventListener("change",e=>show(e.target.files[0]));
- ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("dragover");}));
- ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("dragover");}));
- drop.addEventListener("drop",e=>show(e.dataTransfer.files[0]));
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
+
+body {
+    min-height: 100vh;
+    background: #34393f;
+    color: #f3f5f7;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* NAVIGATION */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #24292f;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.nav-wrap {
+    width: min(1080px, calc(100% - 48px));
+    min-height: 76px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: #f3f5f7;
+    text-decoration: none;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #a9cce4;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: #e1e6eb;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: #a9cce4;
+}
+
+.nav-toggle {
+    display: none;
+    padding: 8px 12px;
+    color: white;
+    background: transparent;
+    border: 1px solid #737b84;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CV CONTENT */
+main {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 35px 0 50px;
+}
+
+.download-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.download-button {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 5px;
+    background: #a9cce4;
+    color: #202a33;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.download-button:hover {
+    background: #d0e5f4;
+    transform: translateY(-2px);
+}
+
+.cv-viewer {
+    width: 100%;
+    height: 85vh;
+    min-height: 650px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+    background: white;
+}
+
+@media(max-width: 760px) {
+    .nav-wrap {
+        width: calc(100% - 36px);
+        min-height: 68px;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px 18px;
+        background: #24292f;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 10px 4px;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        padding-top: 20px;
+    }
+
+    .cv-viewer {
+        height: 80vh;
+        min-height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="site-header">
+    <div class="nav-wrap">
+
+        <a class="brand" href="index.html">
+            CARTER <span>SWENSON</span>
+        </a>
+
+        <button class="nav-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="nav-links">
+            Menu
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="cv.html">CV</a>
+            <a href="conferences.html">Conferences</a>
+            <a href="blog.html">Blog</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- CV PDF -->
+<main>
+
+    <div class="download-container">
+        <a class="download-button"
+           href="files/Swenson_2026_CV.pdf"
+           download="Swenson_2026_CV.pdf">
+            Download CV (PDF) ↓
+        </a>
+    </div>
+
+    <iframe
+        class="cv-viewer"
+        src="files/Swenson_2026_CV.pdf"
+        title="Carter Swenson Curriculum Vitae">
+    </iframe>
+
+</main>
+
+<script>
+const toggle = document.querySelector(".nav-toggle");
+const links = document.querySelector(".nav-links");
+
+if (toggle && links) {
+    toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+    });
+}
+
+const current = location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    if (link.getAttribute("href") === current) {
+        link.setAttribute("aria-current", "page");
+    }
+});
 </script>
-</body></html>
+
+</body>
+</html>
