@@ -1,626 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101c2b">
-  <meta name="description" content="Carter Swenson — atmospheric science, atmospheric chemistry, and meteorological research at Purdue University.">
-  <title>Carter Swenson | Atmospheric Science</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c2b"><meta name="description" content="Carter Swenson — atmospheric science, atmospheric chemistry, and meteorological research at Purdue University.">
+<title>Home | Carter Swenson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="sky-background" aria-hidden="true">
+  <div class="sky-panorama"></div><div class="sky-shade"></div>
+</div>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --ink: #f4f7fb;
-      --muted: #c1ccd8;
-      --muted-dark: #718096;
-      --accent: #9dc8e8;
-      --accent-strong: #5fa5d4;
-      --panel: rgba(12, 24, 38, 0.76);
-      --panel-border: rgba(225, 239, 250, 0.15);
-      --content-width: 1120px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      background: #101c2b;
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* One continuous atmospheric panorama: scrolling moves the view downward. */
-    .sky-background {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background: #11182a;
-      pointer-events: none;
-    }
-    .sky-panorama {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 400%;
-      background-image: url("images/Majestic_Sunset_Cloudscape.png");
-      background-repeat: no-repeat;
-      background-size: auto 100%;
-      background-position: left top;
-      transform: translate3d(0, var(--sky-offset, 0%), 0);
-      will-change: transform;
-    }
-    .sky-shade {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(5, 14, 25, .67) 0%, rgba(5, 14, 25, .35) 55%, rgba(5, 14, 25, .16) 100%),
-        linear-gradient(180deg, rgba(5, 14, 25, .12), rgba(5, 14, 25, .20) 48%, rgba(5, 14, 25, .48));
-    }
-    .rain-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: var(--rain-opacity, 0);
-      pointer-events: none;
-    }
-
-    .lightning-flash {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      background: rgba(200, 208, 255, .35);
-      pointer-events: none;
-      will-change: opacity;
-    }
-    .lightning-flash.flash { animation: lightning 620ms ease-out; }
-    @keyframes lightning {
-      0%, 100% { opacity: 0; }
-      8%  { opacity: .9; }
-      14% { opacity: .15; }
-      24% { opacity: 1; }
-      31% { opacity: .08; }
-      42% { opacity: .45; }
-      55% { opacity: 0; }
-    }
-
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 20;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-      background: rgba(9, 19, 31, .92);
-    }
-    .nav-wrap {
-      width: min(var(--content-width), calc(100% - 48px));
-      min-height: 76px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      color: var(--ink);
-      text-decoration: none;
-      font-family: "Manrope", sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -.03em;
-      white-space: nowrap;
-    }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      color: #e0e8f0;
-      text-decoration: none;
-      font-size: .9rem;
-      font-weight: 600;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
-    .nav-toggle {
-      display: none;
-      color: white;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    main { position: relative; z-index: 1; }
-    .container { width: min(var(--content-width), calc(100% - 48px)); margin: auto; }
-    .hero {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      padding: 150px 0 110px;
-    }
-    .hero-content { max-width: 820px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-      color: #d7e8f5;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: var(--accent);
-    }
-    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.16; }
-    h1 {
-      max-width: 850px;
-      margin-bottom: 22px;
-      font-size: clamp(3.1rem, 7.6vw, 6.3rem);
-      font-weight: 700;
-      letter-spacing: -.065em;
-    }
-    h1 span { color: #b8d9ef; }
-    .hero-subtitle {
-      margin-bottom: 22px;
-      color: #e2ebf3;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(1.1rem, 2vw, 1.45rem);
-      font-weight: 500;
-    }
-    .hero-copy {
-      max-width: 690px;
-      color: #e0e7ee;
-      font-size: 1.08rem;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 11px 21px;
-      border: 1px solid rgba(225,239,250,.48);
-      border-radius: 5px;
-      color: #f7fbff;
-      background: rgba(12, 29, 47, .42);
-      text-decoration: none;
-      font-size: .91rem;
-      font-weight: 700;
-      transition: background .2s ease, border-color .2s ease, transform .2s ease;
-    }
-    .button.primary { color: #102235; background: #c5e1f3; border-color: #c5e1f3; }
-    .button:hover { transform: translateY(-2px); background: rgba(95,165,212,.24); border-color: var(--accent); }
-    .button.primary:hover { background: #e0f0fa; }
-
-    .scroll-cue {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 64px;
-      color: rgba(235,243,249,.76);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .scroll-cue::before { content: ""; width: 42px; height: 1px; background: var(--accent); }
-
-    .content-section { padding: 112px 0; }
-    .section-inner { max-width: 900px; }
-    .section-kicker {
-      margin-bottom: 13px;
-      color: var(--accent);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .section-title {
-      margin-bottom: 24px;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      letter-spacing: -.05em;
-    }
-    .section-intro { max-width: 760px; color: #e0e8ef; font-size: 1.08rem; }
-    .panel {
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
-      background: rgba(12, 24, 38, .84);
-      box-shadow: 0 18px 55px rgba(0,0,0,.16);
-    }
-    .about-panel { margin-top: 34px; padding: clamp(24px, 4vw, 40px); }
-    .about-panel p + p { margin-top: 16px; }
-    .muted { color: var(--muted); }
-
-    .research-grid, .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 38px;
-    }
-    .research-card, .work-card { padding: 28px; min-height: 220px; }
-    .card-number {
-      display: block;
-      margin-bottom: 26px;
-      color: var(--accent);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-    .research-card h3, .work-card h3 { margin-bottom: 12px; font-size: 1.18rem; }
-    .research-card p, .work-card p { color: var(--muted); font-size: .96rem; }
-
-    .research-note {
-      margin-top: 22px;
-      padding: 22px 25px;
-      border-left: 2px solid var(--accent-strong);
-      background: rgba(10, 23, 37, .58);
-      color: #d9e4ed;
-    }
-    .contact-panel { margin-top: 32px; padding: 30px; }
-    .contact-panel p { color: var(--muted); }
-    .contact-panel a { color: #c5e1f3; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    footer {
-      position: relative;
-      z-index: 1;
-      padding: 30px 24px;
-      border-top: 1px solid rgba(255,255,255,.12);
-      background: rgba(7, 16, 27, .78);
-      color: #aab8c6;
-      text-align: center;
-      font-size: .84rem;
-    }
-
-    .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 760px) {
-      .nav-wrap { width: min(var(--content-width), calc(100% - 36px)); min-height: 68px; }
-      .nav-toggle { display: inline-block; }
-      .nav-links {
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 10px 18px 18px;
-        background: rgba(9,19,31,.96);
-        border-bottom: 1px solid rgba(255,255,255,.12);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 12px 4px; }
-      .container { width: calc(100% - 36px); }
-      .hero { min-height: 94svh; padding: 130px 0 80px; }
-      .hero-copy { font-size: 1rem; }
-      .content-section { padding: 82px 0; }
-      .research-grid, .work-grid { grid-template-columns: 1fr; }
-      .research-card, .work-card { min-height: auto; }
-      .scroll-cue { margin-top: 44px; }
-      .sky-shade {
-        background:
-          linear-gradient(90deg, rgba(5,14,25,.76), rgba(5,14,25,.43)),
-          linear-gradient(180deg, rgba(5,14,25,.25), rgba(5,14,25,.82));
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .fade-up { opacity: 1; transform: none; }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="sky-background" aria-hidden="true">
-    <div class="sky-panorama"></div>
-    <canvas class="rain-canvas"></canvas>
-    <div class="sky-shade"></div>
-    <div class="lightning-flash"></div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">CARTER <span>SWENSON</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="index.html" data-page="index.html">Home</a>
+      <a href="about.html" data-page="about.html">About</a>
+      <a href="research.html" data-page="research.html">Research</a>
+      <a href="cv.html" data-page="cv.html">CV</a>
+      <a href="conferences.html" data-page="conferences.html">Conferences</a>
+      <a href="blog.html" data-page="blog.html">Blog</a>
+    </nav>
   </div>
+</header>
+<main>
+<section class="hero"><div class="container hero-layout">
+  <div class="hero-content fade-up">
+    <div class="eyebrow">Atmospheric Science · Purdue University</div>
+    <h1>Carter <span>Swenson</span></h1>
+    <p class="hero-subtitle">Research in atmospheric chemistry, meteorology, and environmental processes.</p>
+    <p class="hero-copy">I am an atmospheric science Ph.D. researcher at Purdue University interested in how trace gases move through the atmosphere, interact with the environment, and shape the air around us. My work combines field measurements, data analysis, and atmospheric modeling.</p>
+    <div class="hero-actions"><a class="button primary" href="research.html">Explore my research</a><a class="button" href="about.html">About me</a><a class="button" href="cv.html">View my CV</a></div>
+  </div>
+  <div class="profile-frame fade-up"><img src="images/profile-photo.jpg" alt="Portrait of Carter Swenson" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;>ADD YOUR PROFILE PHOTO HERE<small>Save it as images/profile-photo.jpg</small></div>';"></div>
+</div></section>
+<section class="content-section"><div class="container section-inner">
+  <div class="section-kicker">Welcome</div><h2 class="section-title">Field observations meet atmospheric science.</h2>
+  <p class="section-intro">I study atmospheric processes through measurements and computational analysis, connecting field observations with the physical and chemical processes represented in atmospheric models.</p>
+  <div class="card-grid">
+    <article class="panel card"><span class="card-number">01 / RESEARCH</span><h3>Atmospheric chemistry</h3><p>Investigating volatile organic compounds and their exchange between agricultural landscapes and the atmosphere.</p><p style="margin-top:16px"><a href="research.html">Explore research →</a></p></article>
+    <article class="panel card"><span class="card-number">02 / PROFESSIONAL</span><h3>CV and experience</h3><p>Education, research experience, publications, presentations, and professional activities.</p><p style="margin-top:16px"><a href="cv.html">View CV →</a></p></article>
+  </div>
+</div></section>
+<section class="content-section"><div class="container section-inner">
+  <div class="section-kicker">Recent conferences</div><h2 class="section-title">Sharing research and connecting with the community.</h2>
+  <p class="section-intro">Add your latest conference attendance, talks, posters, and presentations here.</p>
+  <div class="panel content-panel">
+    <div class="conference-entry"><div class="meta">YEAR · LOCATION</div><div><h3>Conference name</h3><p class="muted">Add your presentation title, session, or participation details here.</p></div></div>
+    <p class="gallery-note">Edit this sample entry in <strong>index.html</strong>, or add full details on the Conferences page.</p>
+    <a class="button" href="conferences.html">All conferences</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="container">© <span id="year"></span> Carter Swenson · Atmospheric Science</div></footer>
 
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="#home">CARTER <span>SWENSON</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#work">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<script>
+const navToggle=document.querySelector(".nav-toggle");
+const navLinks=document.querySelector(".nav-links");
+if(navToggle && navLinks){
+  navToggle.addEventListener("click",()=>{
+    const open=navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",String(open));
+  });
+}
+const current=location.pathname.split("/").pop() || "index.html";
+document.querySelectorAll(".nav-links a").forEach(a=>{
+  if(a.dataset.page===current)a.setAttribute("aria-current","page");
+});
+const year=document.getElementById("year");
+if(year)year.textContent=new Date().getFullYear();
 
-  <main>
-    <section class="hero" id="home" data-weather="0">
-      <div class="container">
-        <div class="hero-content fade-up">
-          <div class="eyebrow">Atmospheric Science · Purdue University</div>
-          <p class="hero-subtitle">Research in atmospheric chemistry, meteorology, and environmental processes.</p>
-          <p class="hero-copy">
-            I am an atmospheric science Ph.D. researcher at Purdue University interested in how
-            trace gases move through the atmosphere, interact with the environment, and shape
-            the air around us. My work combines field measurements, data analysis, and
-            atmospheric modeling.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#research">Explore my research</a>
-            <a class="button" href="#about">About me</a>
-          </div>
-          <div class="scroll-cue">Scroll to explore</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="about" data-weather="1">
-      <div class="container">
-        <div class="section-inner fade-up">
-          <div class="section-kicker">About</div>
-          <h2 class="section-title">Field observations meet atmospheric science.</h2>
-          <p class="section-intro">
-            I am a Ph.D. student at Purdue University studying atmospheric processes through
-            measurements and computational analysis. I am especially interested in connecting
-            observations made in the field with the physical and chemical processes represented
-            in atmospheric models.
-          </p>
-          <div class="panel about-panel">
-            <p>
-              My research uses high-time-resolution measurements to investigate the exchange
-              of volatile organic compounds (VOCs) between agricultural landscapes and the
-              atmosphere. By examining how these compounds vary with time, meteorology, and
-              wind direction, I work to better understand their sources and atmospheric behavior.
-            </p>
-            <p class="muted">
-              I enjoy combining instrumentation, programming, and data visualization to turn
-              complex atmospheric datasets into interpretable scientific results.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="research" data-weather="2">
-      <div class="container">
-        <div class="section-inner fade-up">
-          <div class="section-kicker">Research interests</div>
-          <h2 class="section-title">Studying emissions, transport, and atmospheric chemistry.</h2>
-          <p class="section-intro">
-            My work focuses on understanding how atmospheric constituents are emitted,
-            transported, and transformed, particularly over agricultural environments.
-          </p>
-
-          <div class="research-grid">
-            <article class="panel research-card">
-              <span class="card-number">01 / FIELD MEASUREMENTS</span>
-              <h3>Atmospheric Chemistry</h3>
-              <p>Measuring volatile organic compounds and investigating how their concentrations and fluxes change across environmental conditions.</p>
-            </article>
-            <article class="panel research-card">
-              <span class="card-number">02 / ECOSYSTEM EXCHANGE</span>
-              <h3>Surface–Atmosphere Exchange</h3>
-              <p>Using eddy covariance and high-frequency observations to study the exchange of trace gases between land surfaces and the atmosphere.</p>
-            </article>
-            <article class="panel research-card">
-              <span class="card-number">03 / METEOROLOGY</span>
-              <h3>Boundary-Layer Processes</h3>
-              <p>Exploring how wind, turbulence, temperature, and atmospheric stability influence the transport and distribution of atmospheric compounds.</p>
-            </article>
-            <article class="panel research-card">
-              <span class="card-number">04 / MODELING</span>
-              <h3>Atmospheric Modeling</h3>
-              <p>Comparing field observations with model estimates to evaluate emissions, transport, and dry-deposition processes.</p>
-            </article>
-          </div>
-          <div class="research-note">
-            <strong>Current research direction</strong><br>
-            Investigating VOC exchange over corn and soybean fields in Indiana using PTR-MS,
-            eddy-covariance measurements, and atmospheric model comparisons.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="work" data-weather="3">
-      <div class="container">
-        <div class="section-inner fade-up">
-          <div class="section-kicker">Selected work</div>
-          <h2 class="section-title">From measurements to meaningful results.</h2>
-          <p class="section-intro">
-            A combination of field instrumentation, scientific programming, and model evaluation
-            supports my approach to atmospheric research.
-          </p>
-          <div class="work-grid">
-            <article class="panel work-card">
-              <span class="card-number">01</span>
-              <h3>VOC Flux Measurements</h3>
-              <p>Processing high-frequency PTR-MS and turbulence data to quantify trace-gas exchange between agricultural fields and the atmosphere.</p>
-            </article>
-            <article class="panel work-card">
-              <span class="card-number">02</span>
-              <h3>Observed and Modeled Fluxes</h3>
-              <p>Evaluating how atmospheric model estimates compare with measured fluxes, including the influence of emissions and dry deposition.</p>
-            </article>
-            <article class="panel work-card">
-              <span class="card-number">03</span>
-              <h3>Meteorological Analysis</h3>
-              <p>Investigating wind direction, temperature, and atmospheric conditions to interpret changes in observed concentrations and fluxes.</p>
-            </article>
-            <article class="panel work-card">
-              <span class="card-number">04</span>
-              <h3>Scientific Computing</h3>
-              <p>Developing reproducible Python and MATLAB workflows for processing, analyzing, and visualizing complex environmental datasets.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="contact" data-weather="3">
-      <div class="container">
-        <div class="section-inner fade-up">
-          <div class="section-kicker">Contact</div>
-          <h2 class="section-title">Let's connect.</h2>
-          <p class="section-intro">
-            I welcome conversations about atmospheric chemistry, field measurements,
-            meteorology, and collaborative research.
-          </p>
-          <div class="panel contact-panel">
-            <p>
-              Add your preferred professional email address and research profile links here
-              before publishing this page.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">© <span id="year"></span> Carter Swenson · Atmospheric Science</div>
-  </footer>
-
-  <script>
-    // Mobile navigation
-    const navToggle = document.querySelector(".nav-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    navToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Reveal content as it enters the viewport.
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".fade-up").forEach(element => {
-      revealObserver.observe(element);
-    });
-
-    // Scroll-driven panorama and lightweight canvas rain.
-    const skyBackground = document.querySelector(".sky-background");
-    const lightningFlash = document.querySelector(".lightning-flash");
-    const canvas = document.querySelector(".rain-canvas");
-    const ctx = canvas.getContext("2d");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let maxScroll = 1, lastProgress = -1, rainLevel = 0;
-    let scrollTicking = false, rainRunning = false;
-    let drops = [], w = 0, h = 0;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const count = Math.min(200, Math.round(w / 7));
-      drops = Array.from({ length: count }, () => ({
-        x: Math.random() * (w + 100),
-        y: Math.random() * h,
-        len: 12 + Math.random() * 16,
-        speed: 14 + Math.random() * 12
-      }));
-      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      lastProgress = -1;
-      updateAtmosphere();
+// CV drop zone: local preview only. To publish the CV, place the PDF in /files.
+const dropZone=document.getElementById("cv-drop");
+const cvInput=document.getElementById("cv-file");
+const cvStatus=document.getElementById("cv-status");
+if(dropZone && cvInput && cvStatus){
+  const showFile=file=>{
+    if(!file)return;
+    if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+      cvStatus.textContent="Please choose a PDF file.";
+      return;
     }
-
-    function drawRain() {
-      if (!rainRunning) return;
-      ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(200, 215, 240, 0.4)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (const d of drops) {
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - d.len * 0.15, d.y + d.len);
-        d.y += d.speed;
-        d.x -= d.speed * 0.15;
-        if (d.y > h) {
-          d.y = -d.len;
-          d.x = Math.random() * (w + 100);
-        }
-      }
-      ctx.stroke();
-      requestAnimationFrame(drawRain);
-    }
-
-    function setRainRunning(on) {
-      if (on === rainRunning) return;
-      rainRunning = on;
-      if (on) requestAnimationFrame(drawRain);
-      else ctx.clearRect(0, 0, w, h);
-    }
-
-    function updateAtmosphere() {
-      scrollTicking = false;
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      if (Math.abs(progress - lastProgress) < 0.0005) return;
-      lastProgress = progress;
-
-      // Transform the panorama instead of repainting its background position.
-      skyBackground.style.setProperty("--sky-offset", `${progress * -75}%`);
-
-      // Rain fades in during the final portion of the page.
-      const rain = Math.min(1, Math.max(0, (progress - 0.54) / 0.24));
-      rainLevel = rain * 0.78;
-      skyBackground.style.setProperty("--rain-opacity", rainLevel.toFixed(3));
-      setRainRunning(!reduceMotion && rainLevel > 0.01 && !document.hidden);
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(updateAtmosphere);
-      }
-    }, { passive: true });
-
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", () => {
-      setRainRunning(!reduceMotion && rainLevel > 0.01 && !document.hidden);
-    });
-    resize();
-
-    // Occasional lightning once the visitor reaches the storm.
-    if (!reduceMotion) {
-      (function scheduleLightning() {
-        setTimeout(() => {
-          if (lastProgress > 0.72 && !document.hidden) {
-            lightningFlash.classList.remove("flash");
-            void lightningFlash.offsetWidth;
-            lightningFlash.classList.add("flash");
-          }
-          scheduleLightning();
-        }, 4500 + Math.random() * 7500);
-      })();
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+    const url=URL.createObjectURL(file);
+    cvStatus.innerHTML="";
+    const message=document.createElement("p");
+    message.textContent="Selected: "+file.name+" (local preview only)";
+    const link=document.createElement("a");
+    link.href=url;link.download=file.name;link.textContent="Download selected CV";
+    link.className="button";link.style.marginTop="12px";
+    cvStatus.append(message,link);
+  };
+  cvInput.addEventListener("change",e=>showFile(e.target.files[0]));
+  ["dragenter","dragover"].forEach(evt=>dropZone.addEventListener(evt,e=>{
+    e.preventDefault();dropZone.classList.add("dragover");
+  }));
+  ["dragleave","drop"].forEach(evt=>dropZone.addEventListener(evt,e=>{
+    e.preventDefault();dropZone.classList.remove("dragover");
+  }));
+  dropZone.addEventListener("drop",e=>showFile(e.dataTransfer.files[0]));
+}
+</script>
+</body></html>
