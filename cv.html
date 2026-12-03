@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Curriculum vitae of Carter Swenson."><title>CV | Carter Swenson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/plain-pages.css"></head><body>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html">CARTER <span>SWENSON</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="cv.html">CV</a><a href="conferences.html">Conferences</a><a href="blog.html">Blog</a>
+</nav></div></header>
+<main>
+<section class="page-heading"><div class="container"><div class="kicker">Curriculum vitae</div><h1>Experience &amp; <span>training.</span></h1><p class="intro">Education, research experience, publications, presentations, and professional activities.</p></div></section>
+<section class="section"><div class="container">
+<div class="panel"><h2>My CV</h2><p class="muted">Place your public CV PDF in the website's <code>files</code> folder.</p><a class="button" href="files/Carter_Swenson_CV.pdf" target="_blank" rel="noopener">View / download CV (PDF)</a>
+<div class="cv-drop" id="cv-drop"><h3>Drag and drop your CV here</h3><p class="muted">Or choose a PDF from your computer to preview it locally.</p><input id="cv-file" type="file" accept="application/pdf,.pdf"><div id="cv-status" class="cv-status">No file selected.</div></div>
+<div class="note"><strong>To publish an updated CV:</strong><br>Save it as <code>Carter_Swenson_CV.pdf</code> and place it in the <code>files</code> folder, replacing the old file. The drag-and-drop box previews a local file only; it does not upload to your web host.</div></div>
+<div class="grid"><div class="card"><h3>Education</h3><p>Add degrees, institutions, dates, and academic details.</p></div><div class="card"><h3>Research experience</h3><p>Add positions, projects, advisors, and responsibilities.</p></div><div class="card"><h3>Publications</h3><p>Add peer-reviewed papers and manuscripts.</p></div><div class="card"><h3>Honors &amp; awards</h3><p>Add fellowships, scholarships, and distinctions.</p></div></div>
+</div></section></main><footer>© <span id="year"></span> Carter Swenson · Atmospheric Science</footer>
+<script>
+const toggle=document.querySelector(".nav-toggle"),links=document.querySelector(".nav-links");
+if(toggle&&links)toggle.addEventListener("click",()=>{const open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
+const current=location.pathname.split("/").pop()||"index.html";
+document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current)a.setAttribute("aria-current","page");});
+document.getElementById("year").textContent=new Date().getFullYear();
+const drop=document.getElementById("cv-drop"),input=document.getElementById("cv-file"),status=document.getElementById("cv-status");
+if(drop&&input&&status){
+ const show=file=>{if(!file)return;if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Please select a PDF file.";return;}
+ const url=URL.createObjectURL(file);status.textContent="Selected: "+file.name+" (local preview only). ";
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Preview selected CV";a.className="button";status.append(a);};
+ input.addEventListener("change",e=>show(e.target.files[0]));
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("dragover");}));
+ ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("dragover");}));
+ drop.addEventListener("drop",e=>show(e.dataTransfer.files[0]));
+}
+</script>
+</body></html>

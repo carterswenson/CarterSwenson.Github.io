@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Research notes and updates from Carter Swenson."><title>Blog | Carter Swenson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/plain-pages.css"></head><body>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html">CARTER <span>SWENSON</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="cv.html">CV</a><a href="conferences.html">Conferences</a><a href="blog.html">Blog</a>
+</nav></div></header>
+<main>
+<section class="page-heading"><div class="container"><div class="kicker">Blog & updates</div><h1>Notes from the field.</h1><p class="intro">Research updates, field notes, conference reflections, and announcements.</p></div></section>
+<section class="section"><div class="container">
+<article class="panel"><div class="kicker">DATE · CATEGORY</div><h2 style="margin:10px 0 14px">Your latest blog post title</h2><p class="intro">Replace this sample with the latest update. Add a short summary, then expand with the full post.</p><div class="photo-grid"><div class="photo-placeholder">BLOG POST PHOTO<small>images/blog-post-1.jpg</small></div><div class="photo-placeholder">OPTIONAL SECOND PHOTO<small>images/blog-post-1b.jpg</small></div></div></article>
+<div class="note">To add a new post, duplicate the article block in <code>blog.html</code> and update its date, title, text, and image filenames.</div>
+</div></section></main><footer>© <span id="year"></span> Carter Swenson · Atmospheric Science</footer>
+<script>
+const toggle=document.querySelector(".nav-toggle"),links=document.querySelector(".nav-links");
+if(toggle&&links)toggle.addEventListener("click",()=>{const open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
+const current=location.pathname.split("/").pop()||"index.html";
+document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current)a.setAttribute("aria-current","page");});
+document.getElementById("year").textContent=new Date().getFullYear();
+const drop=document.getElementById("cv-drop"),input=document.getElementById("cv-file"),status=document.getElementById("cv-status");
+if(drop&&input&&status){
+ const show=file=>{if(!file)return;if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Please select a PDF file.";return;}
+ const url=URL.createObjectURL(file);status.textContent="Selected: "+file.name+" (local preview only). ";
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Preview selected CV";a.className="button";status.append(a);};
+ input.addEventListener("change",e=>show(e.target.files[0]));
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("dragover");}));
+ ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("dragover");}));
+ drop.addEventListener("drop",e=>show(e.dataTransfer.files[0]));
+}
+</script>
+</body></html>

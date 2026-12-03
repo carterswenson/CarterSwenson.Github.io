@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Recent scientific conferences and presentations."><title>Conferences | Carter Swenson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/plain-pages.css"></head><body>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html">CARTER <span>SWENSON</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="cv.html">CV</a><a href="conferences.html">Conferences</a><a href="blog.html">Blog</a>
+</nav></div></header>
+<main>
+<section class="page-heading"><div class="container"><div class="kicker">Conferences & presentations</div><h1>Sharing science.</h1><p class="intro">A running list of conferences, scientific meetings, posters, talks, and professional presentations.</p></div></section>
+<section class="section"><div class="container"><div class="panel"><h2>Recent conferences</h2>
+<!-- Duplicate one conference-entry for each conference you attend. -->
+<div class="conference-entry"><div class="meta">YEAR · CITY, STATE</div><div><h3>Conference or meeting name</h3><p class="muted">Add presentation title, poster or talk format, session, coauthors, and participation details.</p></div></div>
+<div class="conference-entry"><div class="meta">YEAR · CITY, STATE</div><div><h3>Conference or meeting name</h3><p class="muted">Replace this sample entry with another conference or delete it.</p></div></div>
+<div class="note">To add an entry, copy a <code>conference-entry</code> block and update its date, location, title, and description.</div></div>
+<h2 style="margin-top:52px">Conference gallery</h2><div class="photo-grid"><div class="photo-placeholder">RECENT CONFERENCE PHOTO<small>images/latest-conference.jpg</small></div><div class="photo-placeholder">POSTER / PRESENTATION PHOTO<small>images/conference-poster.jpg</small></div></div>
+</div></section></main><footer>© <span id="year"></span> Carter Swenson · Atmospheric Science</footer>
+<script>
+const toggle=document.querySelector(".nav-toggle"),links=document.querySelector(".nav-links");
+if(toggle&&links)toggle.addEventListener("click",()=>{const open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
+const current=location.pathname.split("/").pop()||"index.html";
+document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current)a.setAttribute("aria-current","page");});
+document.getElementById("year").textContent=new Date().getFullYear();
+const drop=document.getElementById("cv-drop"),input=document.getElementById("cv-file"),status=document.getElementById("cv-status");
+if(drop&&input&&status){
+ const show=file=>{if(!file)return;if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Please select a PDF file.";return;}
+ const url=URL.createObjectURL(file);status.textContent="Selected: "+file.name+" (local preview only). ";
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Preview selected CV";a.className="button";status.append(a);};
+ input.addEventListener("change",e=>show(e.target.files[0]));
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("dragover");}));
+ ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("dragover");}));
+ drop.addEventListener("drop",e=>show(e.dataTransfer.files[0]));
+}
+</script>
+</body></html>
